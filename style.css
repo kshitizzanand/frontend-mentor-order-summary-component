@@ -1,0 +1,210 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+:root {
+  /* ===== Color Palette ===== */
+  --clr-blue-50: hsl(225, 100%, 98%);
+  --clr-blue-100: hsl(225, 100%, 94%);
+  --clr-blue-700: hsl(245, 75%, 52%);
+  --clr-blue-950: hsl(223, 47%, 23%);
+  --clr-gray-600: hsl(224, 23%, 55%);
+
+  /* ===== Semantic Color Roles ===== */
+  --clr-bg-page: var(--clr-blue-100);
+  --clr-bg-card: #ffffff;
+  --clr-bg-muted: var(--clr-blue-50);
+
+  --clr-text-primary: var(--clr-blue-950);
+  --clr-text-secondary: var(--clr-gray-600);
+
+  --clr-accent: var(--clr-blue-700);
+  --clr-accent-hover: hsl(245, 75%, 60%);
+
+  /* ===== Typography ===== */
+  --ff-base: 'Red Hat Display', sans-serif;
+
+  --fs-body: 1rem; /* 16px */
+
+  --fw-medium: 500;
+  --fw-bold: 700;
+  --fw-black: 900;
+
+  /* ===== Radius ===== */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+
+  /* ===== Shadow ===== */
+  --shadow-card: 0 1.5rem 3rem rgba(0, 0, 0, 0.15);
+}
+
+
+body{
+    margin:0;
+    font-size: var(--fs-body);
+    font-weight: var(--fw-medium);
+    font-family: var(--ff-base);
+}
+
+main {
+    min-height:100vh;
+    background-image: url(./images/pattern-background-mobile.svg);
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: top center;
+    background-color: var(--clr-bg-page);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+p,h1 {
+    margin:0;
+}
+
+.card{
+    width: 90%;
+    max-width: 24rem;
+    background-color: var(--clr-bg-card);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+
+}
+
+.artwork img{
+    display: block;
+    width: 100%;
+}
+
+.content {
+    padding: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+}
+
+.content .summary {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+}
+
+.content .summary h1 {
+    font-size: 1.27rem;
+    font-weight:var(--fw-black);
+}
+
+.content .summary p {
+    text-align: center;
+    font-weight: var(--fw-medium);
+    padding: 0 0.9rem;
+    line-height: 1.5;
+    color: var(--clr-gray-600);
+}
+
+.pricing {
+    display: flex;
+    align-items: center;
+    padding: 1.1rem;
+    background-color: var(--clr-blue-50);
+    border-radius: var(--radius-md);
+
+}
+
+.pricing img {
+    display: block;
+    margin-right: 1.3rem;
+}
+
+.pricing .price {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.pricing .price span {
+    font-weight: var(--fw-black);
+    font-size: 0.85rem;
+}
+
+.pricing .price p {
+    color: var(--clr-gray-600);
+    font-size: 0.9rem
+}
+
+.pricing .change-link {
+    margin-left: auto;
+    font-size: 0.8rem;
+    font-weight: var(--fw-bold);
+}
+
+.pricing .change-link:hover{
+    text-decoration: none;
+    color: var(--clr-accent-hover);
+    cursor: pointer;
+}
+
+.proceed {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 0.5rem;
+}
+
+.proceed button {
+    font-family: inherit;
+    display: block;
+    width: 100%;
+    padding: 1rem;
+    background-color: var(--clr-blue-700);
+    outline: none;
+    border: none;
+    appearance: none;
+    color: var(--clr-bg-card);
+    font-weight: var(--fw-black);
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    box-shadow: 0 1rem 2rem hsla(245, 75%, 52%, 0.25);
+}
+
+.proceed button:hover {
+    background-color: var(--clr-accent-hover);
+    cursor: pointer;
+}
+
+.proceed button:focus-visible {
+    outline: 2px solid black;
+    outline-offset: 4px;
+}
+
+.cancel{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-bottom: 1rem;
+}
+
+.cancel a {
+    text-decoration: none;
+    color: var(--clr-gray-600);
+    font-weight: var(--fw-black);
+    padding: 0;
+}
+
+.cancel a:hover{
+    color: var(--clr-blue-950);
+    cursor: pointer;
+}
+
+@media(min-width:48rem){
+    main {
+        background-image: url(./images/pattern-background-desktop.svg);
+    }
+}
